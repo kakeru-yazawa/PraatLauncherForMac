@@ -297,7 +297,7 @@ do shell script "rm -f " & quoted form of errFilePath & "; launchctl remove " & 
 delay 1
 set praatMessage to ""
 try
-	set praatMessage to do shell script "grep -v 'is already running' " & quoted form of errFilePath
+	set praatMessage to do shell script "grep -v -e 'is already running' -e 'event sent successfully' " & quoted form of errFilePath
 end try
 if praatMessage is not "" then
 	display alert "Praat reported a problem." message praatMessage as critical
